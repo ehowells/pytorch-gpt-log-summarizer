@@ -219,5 +219,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# LLM weights
-.pth
+# LLM training outputs
+*.pth
+/synthetic_hsb_surveys_*.json
