@@ -65,17 +65,17 @@ v4 and v5 use the same surveys and the same target summaries; only the model inp
 └── README.md
 ```
 
-The fine-tuned weights (`gpt2-small124M-sft-v5.pth`, about 500 MB) are not included because of GitHub's file size limit. Running the notebook creates them.
+The fine-tuned weights (`gpt2-small124M-sft-v5.pth`, about 700 MB) are not included because of GitHub's file size limit. Running the notebook creates them.
 
 ---
 
 ## Quickstart
 
 ### Train and evaluate
-Open `LING_3000Q_Final_Project.ipynb` in Google Colab with a GPU runtime and run all cells (about 15 minutes on a T4). It generates the data, downloads the pretrained GPT-2 weights, fine-tunes, scores the test set, and saves `gpt2-small124M-sft-v5.pth`.
+Open `LING_3000Q_Final_Project.ipynb` in Google Colab with a GPU runtime, set `TRAIN_MODEL = True` in the first code cell (the default is `False`), and run all cells (about 15 minutes on a T4). The notebook generates the data, downloads the pretrained GPT-2 weights, fine-tunes the model, generates and scores responses for the test set, and saves `gpt2-small124M-sft-v5.pth`. This overwrites `results/survey-v5-test-with-response.json` with the new responses.
 
 ### Use the trained model without retraining
-Put `gpt2-small124M-sft-v5.pth` next to the notebook, set `TRAIN_MODEL = False` in the first code cell, and run all cells. The notebook loads the saved weights instead of fine-tuning, then evaluates and summarizes as before. The last section summarizes your own fact list based on the information in `my_facts`.
+Leave `TRAIN_MODEL = False` and put `gpt2-small124M-sft-v5.pth` next to the notebook, with `results/survey-v5-test-with-response.json` in place (included in this repository; upload it too if you run in Colab). The notebook loads the saved weights and scores the saved test responses instead of regenerating them, which takes minutes rather than hours on a CPU. To summarize your own survey, edit `my_facts` in the last cell.
 
 ---
 
